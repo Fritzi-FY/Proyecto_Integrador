@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FindIt AI - Sistema universitario de objetos perdidos y encontrados">
+    <title>FindIt AI - Objetos Perdidos y Encontrados</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="25" cy="25" r="23" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <circle cx="25" cy="25" r="8" fill="currentColor"/>
+                    <path d="M25 8 L25 2 M42 25 L48 25 M25 42 L25 48 M8 25 L2 25" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h1>FindIt AI</h1>
+            <p class="subtitle">Encuentra lo que perdiste con ayuda de inteligencia artificial</p>
+        </header>
+
+        <main>
+            <section class="hero">
+                <h2>Bienvenido al sistema universitario de objetos perdidos y encontrados</h2>
+                <p>Publica reportes, adjunta fotografías y encuentra coincidencias con IA</p>
+            </section>
+
+            <section class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">📸</div>
+                    <h3>Reporta con Fotos</h3>
+                    <p>Adjunta imágenes de objetos perdidos o encontrados</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Búsqueda Inteligente</h3>
+                    <p>Encuentra objetos mediante descripciones detalladas</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>IA de Coincidencias</h3>
+                    <p>Sugerencias automáticas basadas en similitud</p>
+                </div>
+            </section>
+
+            <section class="status">
+                <h3>Estado del Sistema</h3>
+                <div id="health-status" class="status-box">
+                    <p>Verificando conexión...</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 FindIt AI - Proyecto Integrador Universitario</p>
+            <p>Desarrollado con Cloudflare Workers + D1 + TypeScript</p>
+        </footer>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
