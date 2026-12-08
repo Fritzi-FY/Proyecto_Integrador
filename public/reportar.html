@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FindIt - Reportar objeto">
+    <title>Reportar - FindIt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <circle cx="16" cy="16" r="5" fill="currentColor"/>
+                    <path d="M16 4V1M28 16H31M16 28V31M4 16H1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-text">FindIt</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Catálogo</a>
+                <a href="/reportar.html" class="nav-link active">Reportar</a>
+                <a href="/login.html" class="nav-link">Iniciar sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="container-narrow">
+            <div class="form-header">
+                <h1 class="form-title">Reportar objeto</h1>
+                <p class="form-subtitle">Completa el formulario para reportar un objeto perdido o encontrado</p>
+            </div>
+
+            <form id="reportForm" class="report-form">
+                <!-- Tipo de reporte -->
+                <div class="form-field">
+                    <label for="tipo" class="form-label">Tipo de reporte *</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="tipo" value="PERDIDO" required>
+                            <span class="radio-label">
+                                <span class="radio-title">Objeto perdido</span>
+                                <span class="radio-desc">He perdido un objeto</span>
+                            </span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="tipo" value="ENCONTRADO" required>
+                            <span class="radio-label">
+                                <span class="radio-title">Objeto encontrado</span>
+                                <span class="radio-desc">He encontrado un objeto</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Categoría -->
+                <div class="form-field">
+                    <label for="categoria_id" class="form-label">Categoría *</label>
+                    <select id="categoria_id" name="categoria_id" required class="form-select">
+                        <option value="">Selecciona una categoría</option>
+                    </select>
+                </div>
+
+                <!-- Título -->
+                <div class="form-field">
+                    <label for="titulo" class="form-label">Título *</label>
+                    <input type="text" id="titulo" name="titulo" required minlength="3" maxlength="140" 
+                           placeholder="Ej: iPhone 14 negro perdido en biblioteca" class="form-input">
+                    <p class="field-hint">Mínimo 3 caracteres, máximo 140</p>
+                </div>
+
+                <!-- Descripción -->
+                <div class="form-field">
+                    <label for="descripcion" class="form-label">Descripción *</label>
+                    <textarea id="descripcion" name="descripcion" required minlength="3" maxlength="2000" 
+                              rows="6" placeholder="Describe el objeto con el mayor detalle posible..." 
+                              class="form-textarea"></textarea>
+                    <p class="field-hint">Mínimo 3 caracteres, máximo 2000</p>
+                </div>
+
+                <!-- Color -->
+                <div class="form-field">
+                    <label for="color" class="form-label">Color</label>
+                    <input type="text" id="color" name="color" minlength="2" maxlength="30" 
+                           placeholder="Ej: Negro, Azul marino" class="form-input">
+                    <p class="field-hint">Opcional - ayuda a identificar mejor el objeto</p>
+                </div>
+
+                <!-- Lugar -->
+                <div class="form-field">
+                    <label for="lugar" class="form-label">Lugar *</label>
+                    <input type="text" id="lugar" name="lugar" required minlength="3" maxlength="200" 
+                           placeholder="Ej: Biblioteca Central, segundo piso" class="form-input">
+                    <p class="field-hint">Dónde se perdió o encontró el objeto</p>
+                </div>
+
+                <!-- Fecha -->
+                <div class="form-field">
+                    <label for="fecha_objeto" class="form-label">Fecha del objeto *</label>
+                    <input type="date" id="fecha_objeto" name="fecha_objeto" required class="form-input">
+                    <p class="field-hint">Fecha en que se perdió o encontró</p>
+                </div>
+
+                <!-- Fotografía -->
+                <div class="form-field">
+                    <label for="imagen" class="form-label">Fotografía del objeto</label>
+                    <div class="image-upload-container">
+                        <input type="file" id="imagen" name="imagen" accept="image/jpeg,image/png,image/webp" 
+                               class="image-input" style="display: none;">
+                        <div id="imageUploadArea" class="image-upload-area">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="4" y="8" width="40" height="32" rx="2"/>
+                                <circle cx="16" cy="18" r="3"/>
+                                <path d="M4 32L16 20L28 32"/>
+                                <path d="M28 28L32 24L44 36"/>
+                            </svg>
+                            <p class="upload-text">Haz clic o arrastra una imagen aquí</p>
+                            <p class="upload-hint">JPEG, PNG o WebP • Máximo 2 MB</p>
+                        </div>
+                        <div id="imagePreview" class="image-preview" style="display: none;">
+                            <img id="previewImg" src="" alt="Vista previa">
+                            <button type="button" id="removeImage" class="btn-remove-image">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M15 5L5 15M5 5L15 15"/>
+                                </svg>
+                                Eliminar
+                            </button>
+                        </div>
+                        <div id="imageUploadProgress" class="upload-progress" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Subiendo imagen...</p>
+                        </div>
+                    </div>
+                    <p class="field-hint">Opcional - Ayuda a identificar el objeto</p>
+                </div>
+
+                <!-- Turnstile Widget -->
+                <div class="form-field">
+                    <div id="turnstile-container"></div>
+                    <p class="field-hint">Verificación de seguridad</p>
+                </div>
+
+                <!-- Error & Success Messages -->
+                <div id="formError" class="form-error" style="display: none;"></div>
+                <div id="formSuccess" class="form-success" style="display: none;"></div>
+
+                <!-- Submit Button -->
+                <div class="form-actions">
+                    <button type="button" onclick="window.location.href='/'" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Publicar reporte</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 FindIt - Lo que buscas, más cerca de ti</p>
+            <p class="footer-tech">Cloudflare Workers • D1 • TypeScript</p>
+        </div>
+    </footer>
+
+    <script src="/api.js"></script>
+    <script src="/notice.js"></script>
+    <script src="/reportar.js"></script>
+</body>
+</html>

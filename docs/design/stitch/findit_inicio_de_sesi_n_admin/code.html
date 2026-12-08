@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindIt. — Inicio de sesión administrativo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-brand': '#059669',
+        'deep-green': '#064E3B',
+        'navy-night': '#0F172A',
+        'lost-amber': '#F59E0B',
+        'found-emerald': '#10B981',
+        'recovered-blue': '#2563EB',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFDF5',
+        'light-on-primary-container': '#064E3B',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E40AF',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#92400E',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#D1FAE5',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#34D399',
+        'dark-primary': '#34D399',
+        'dark-on-primary': '#064E3B',
+        'dark-primary-container': '#059669',
+        'dark-on-primary-container': '#1B1C1C',
+        'dark-secondary': '#CBD5E1',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#78350F',
+        'dark-on-tertiary-container': '#FEF3C7',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-surface-container-highest': '#64748B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#064E3B',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#059669',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html, body { font-family: 'Inter', sans-serif; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col items-center justify-center p-gutter-md sm:p-gutter-xl gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Identidad minimalista -->
+    <a href="../catalogo-principal/CatalogoPrincipal.html" class="flex items-center gap-gutter-sm">
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-primary text-light-on-primary shadow-sm">
+        <i data-lucide="search-check" class="w-5 h-5" aria-hidden="true"></i>
+      </span>
+      <span class="font-headline text-headline-md text-light-secondary tracking-tight" data-design-text-token="headline-md">
+        FindIt<span class="text-emerald-brand">.</span>
+      </span>
+    </a>
+
+    <!-- Tarjeta centrada de inicio de sesión -->
+    <main class="w-full max-w-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-md p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs text-center">
+        <h1 class="font-headline text-headline-md text-light-secondary" data-design-text-token="headline-md">
+          Acceso administrativo
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Ingresa tu token de sesión (<span class="font-mono text-mono-sm">ADMIN_SECRET</span>) para gestionar reportes y estados.
+        </p>
+      </div>
+
+      <div id="login-error" class="hidden rounded-md bg-light-error-container text-light-on-error-container border border-light-error p-gutter-md font-body text-body-md" role="alert"></div>
+
+      <form id="login-form" novalidate class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-secondary" data-design-text-token="label-lg">Token Bearer de administrador *</span>
+          <div class="relative flex items-center">
+            <span class="absolute left-3 text-light-on-surface-variant pointer-events-none flex items-center">
+              <i data-lucide="key-round" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+            <input id="admin-secret" type="password" required autocomplete="current-password" placeholder="••••••••••••••••" class="w-full rounded border border-light-outline-variant bg-light-surface pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+          </div>
+        </label>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-deep-green transition-colors duration-state-change">
+          <i data-lucide="log-in" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Entrar al panel</span>
+        </button>
+      </form>
+
+      <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+        <a href="../catalogo-principal/CatalogoPrincipal.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">
+          <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Volver a FindIt</span>
+        </a>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Bearer Auth</span>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const err = document.getElementById('login-error');
+        const secret = document.getElementById('admin-secret').value.trim();
+        if (secret.length < 4) {
+          err.textContent = 'Ingresa un token Bearer válido (mínimo 4 caracteres).';
+          err.classList.remove('hidden');
+          return;
+        }
+        try {
+          sessionStorage.setItem('findit_admin_token', secret);
+        } catch (ex) {}
+        window.location.href = '../panel-admin/PanelAdmin.html';
+      });
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+
+
+</body></html>

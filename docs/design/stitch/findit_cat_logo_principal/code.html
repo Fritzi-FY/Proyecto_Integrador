@@ -1,0 +1,638 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindIt. — Lo que buscas, más cerca de ti</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-brand': '#059669',
+        'deep-green': '#064E3B',
+        'navy-night': '#0F172A',
+        'lost-amber': '#F59E0B',
+        'found-emerald': '#10B981',
+        'recovered-blue': '#2563EB',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFDF5',
+        'light-on-primary-container': '#064E3B',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E40AF',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#92400E',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#D1FAE5',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#34D399',
+        'dark-primary': '#34D399',
+        'dark-on-primary': '#064E3B',
+        'dark-primary-container': '#059669',
+        'dark-on-primary-container': '#1B1C1C',
+        'dark-secondary': '#CBD5E1',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#78350F',
+        'dark-on-tertiary-container': '#FEF3C7',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-surface-container-highest': '#64748B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#064E3B',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#059669',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html, body { font-family: 'Inter', sans-serif; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navbar minimalista con logotipo propio -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="#inicio" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary shadow-sm">
+            <i data-lucide="search-check" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span class="font-headline text-headline-md text-light-secondary tracking-tight" data-design-text-token="headline-md">
+            FindIt<span class="text-emerald-brand">.</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg">
+          <a href="#inicio" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Inicio</a>
+          <a href="#explorar" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Explorar</a>
+          <a href="#como-funciona" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Cómo funciona</a>
+          <a href="../login-admin/LoginAdmin.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change" data-design-text-token="label-lg">Admin</a>
+          <a href="../registro-objeto/RegistroObjeto.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-deep-green transition-colors duration-state-change ease-state-change">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Reportar objeto</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="inicio" class="flex-1">
+      <!-- Hero dividido: texto + composición fotográfica -->
+      <section class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg pt-gutter-lg pb-gutter-md">
+        <div class="rounded-lg bg-light-primary-container border border-light-surface-variant p-gutter-lg sm:p-gutter-xl lg:p-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-on-primary-container" data-design-text-token="label-sm">
+              TU COMUNIDAD, CONECTADA · LO QUE BUSCAS, MÁS CERCA DE TI
+            </span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-secondary text-balance" data-design-text-token="display-lg">
+              Lo perdiste. Juntos lo encontramos.
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Explora objetos reportados en el campus, filtra por categoría o ubicación y recupera tus pertenencias en minutos.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="../registro-objeto/RegistroObjeto.html?tipo=PERDIDO" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-deep-green transition-colors duration-state-change">
+                <i data-lucide="alert-circle" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Perdí un objeto</span>
+              </a>
+              <a href="../registro-objeto/RegistroObjeto.html?tipo=ENCONTRADO" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded bg-light-surface-container-lowest text-light-secondary border border-light-outline-variant font-label text-label-lg shadow-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <i data-lucide="package-check" class="w-4 h-4 text-light-primary" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Encontré un objeto</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-lg overflow-hidden shadow-md border border-light-surface-variant bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXb8wrFv_RmPqFlCvHrWyGWAMPKn1_oy9leni-LO3CcUWOadQAlmx6U5g0MnbWw8C94fOpJSew7-YTUMStq7GwsenAm8PKmCRktE-c5h3A2pQ4YRjcpt2MpS0vVMwdsKcRrLeqKp8PrfKMysj4NIbDbErbM54xfA3dit5_v0dSpTMTe2Fy3y19PQZcjq9C-YkeLwJ0vao4W17FMrp_5OfBKWbETugvPK12h9vNk1DhAYbG9lacTSOjat3e" alt="Mochila universitaria con audífonos, laptop, cuadernos y termo metálico" class="w-full h-72 sm:h-80 object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Buscador inteligente de texto (sin IA) + Estadísticas -->
+      <section class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-col gap-gutter-lg">
+        <form id="search-form" role="search" class="flex items-center w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xs shadow-sm focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary">
+          <span class="pl-gutter-md text-light-on-surface-variant flex items-center">
+            <i data-lucide="search" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <input id="search-input" type="search" aria-label="¿Qué estás buscando?" placeholder="¿Qué estás buscando? Ej. iPhone negro, mochila, llaves..." class="flex-1 border-0 bg-transparent px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none">
+          <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-deep-green transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Buscar</span>
+          </button>
+        </form>
+
+        <!-- Estadísticas del sistema -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between text-light-on-surface-variant">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Reportes totales</span>
+              <i data-lucide="layers" class="w-5 h-5 text-light-primary" aria-hidden="true"></i>
+            </div>
+            <p id="stat-total" class="font-headline text-headline-lg text-light-secondary tabular-nums" data-design-text-token="headline-lg">12</p>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Registrados en el campus</p>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between text-light-on-surface-variant">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Objetos perdidos</span>
+              <i data-lucide="search" class="w-5 h-5 text-lost-amber" aria-hidden="true"></i>
+            </div>
+            <p id="stat-perdidos" class="font-headline text-headline-lg text-light-secondary tabular-nums" data-design-text-token="headline-lg">6</p>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Buscados por estudiantes</p>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between text-light-on-surface-variant">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Objetos encontrados</span>
+              <i data-lucide="package-check" class="w-5 h-5 text-found-emerald" aria-hidden="true"></i>
+            </div>
+            <p id="stat-encontrados" class="font-headline text-headline-lg text-light-secondary tabular-nums" data-design-text-token="headline-lg">6</p>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Listos para su entrega</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Explorar catálogo -->
+      <section id="explorar" class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-light-secondary" data-design-text-token="headline-lg">Objetos recientes</h2>
+            <p id="data-source-badge" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+              Mostrando datos de prototipo · Se sincroniza automáticamente con GET /api/reports
+            </p>
+          </div>
+
+          <!-- Selector de vista / estado para demostración -->
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant mr-1" data-design-text-token="label-sm">Estado UI:</span>
+            <button type="button" data-demo-view="grid" class="demo-view-btn px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">Normal</button>
+            <button type="button" data-demo-view="loading" class="demo-view-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">Carga</button>
+            <button type="button" data-demo-view="empty" class="demo-view-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">Vacío</button>
+            <button type="button" data-demo-view="error" class="demo-view-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">Error</button>
+          </div>
+        </div>
+
+        <!-- Categorías representadas mediante iconos -->
+        <div id="category-bar" class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-cat class="cat-pill inline-flex flex-col items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-lowest border-2 border-light-primary text-light-primary shadow-sm transition-colors duration-state-change">
+            <i data-lucide="layout-grid" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Todos</span>
+          </button>
+          <button type="button" data-cat="1" class="cat-pill inline-flex flex-col items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
+            <i data-lucide="smartphone" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Electrónica</span>
+          </button>
+          <button type="button" data-cat="3" class="cat-pill inline-flex flex-col items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
+            <i data-lucide="backpack" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Mochilas</span>
+          </button>
+          <button type="button" data-cat="4" class="cat-pill inline-flex flex-col items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
+            <i data-lucide="key-round" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Llaves</span>
+          </button>
+          <button type="button" data-cat="2" class="cat-pill inline-flex flex-col items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
+            <i data-lucide="id-card" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Documentos</span>
+          </button>
+          <button type="button" data-cat="5" class="cat-pill inline-flex flex-col items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
+            <i data-lucide="wallet" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Accesorios</span>
+          </button>
+        </div>
+
+        <!-- Filtros por tipo, estado y fecha -->
+        <div class="flex flex-wrap items-center gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" data-tipo class="tipo-pill px-gutter-md py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">Todos</button>
+            <button type="button" data-tipo="PERDIDO" class="tipo-pill px-gutter-md py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Perdidos</button>
+            <button type="button" data-tipo="ENCONTRADO" class="tipo-pill px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Encontrados</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm ml-auto">
+            <select id="filter-estado" aria-label="Filtrar por estado" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface">
+              <option value>Todos los estados</option>
+              <option value="ACTIVO">Activo</option>
+              <option value="EN_REVISION">En revisión</option>
+              <option value="RESUELTO">Recuperado</option>
+            </select>
+            <input id="filter-fecha" type="date" aria-label="Filtrar desde fecha" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface">
+          </div>
+        </div>
+
+        <!-- Estado Normal: Catálogo fotográfico -->
+        <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch"></div>
+
+        <!-- Estado de Carga -->
+        <div id="state-loading" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+          <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md animate-pulse">
+            <div class="h-56 rounded bg-light-surface-container-low"></div>
+            <div class="h-5 w-1/3 rounded bg-light-surface-container-low"></div>
+            <div class="h-6 w-2/3 rounded bg-light-surface-container-low"></div>
+          </div>
+          <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md animate-pulse">
+            <div class="h-56 rounded bg-light-surface-container-low"></div>
+            <div class="h-5 w-1/3 rounded bg-light-surface-container-low"></div>
+            <div class="h-6 w-2/3 rounded bg-light-surface-container-low"></div>
+          </div>
+          <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md animate-pulse">
+            <div class="h-56 rounded bg-light-surface-container-low"></div>
+            <div class="h-5 w-1/3 rounded bg-light-surface-container-low"></div>
+            <div class="h-6 w-2/3 rounded bg-light-surface-container-low"></div>
+          </div>
+        </div>
+
+        <!-- Estado Lista Vacía -->
+        <div id="state-empty" class="hidden rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <span class="w-12 h-12 rounded-full bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center">
+            <i data-lucide="inbox" class="w-6 h-6" aria-hidden="true"></i>
+          </span>
+          <h3 class="font-headline text-headline-md text-light-secondary" data-design-text-token="headline-md">No hay objetos con esos filtros</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+            Intenta buscar con otra palabra clave o limpia los filtros activos para explorar todo el catálogo universitario.
+          </p>
+          <button id="clear-filters-btn" type="button" class="px-gutter-lg py-gutter-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-deep-green">
+            Limpiar filtros
+          </button>
+        </div>
+
+        <!-- Estado de Error -->
+        <div id="state-error" class="hidden rounded-lg bg-light-surface-container-lowest border border-light-error p-gutter-xl text-center flex flex-col items-center gap-gutter-md" role="alert">
+          <span class="w-12 h-12 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center">
+            <i data-lucide="wifi-off" class="w-6 h-6" aria-hidden="true"></i>
+          </span>
+          <h3 class="font-headline text-headline-md text-light-secondary" data-design-text-token="headline-md">Error de conexión con la API</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+            No pudimos consultar <span class="font-mono text-mono-sm">GET /api/reports</span> en <span class="font-mono text-mono-sm">localhost:8787</span>.
+          </p>
+          <button id="retry-btn" type="button" class="px-gutter-lg py-gutter-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-deep-green">
+            Reintentar
+          </button>
+        </div>
+      </section>
+
+      <!-- Sección Cómo funciona (3 pasos) -->
+      <section id="como-funciona" class="bg-light-surface-container-lowest border-t border-light-outline-variant py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-xl">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-primary" data-design-text-token="label-sm">Proceso simple</span>
+            <h2 class="font-headline text-headline-lg text-light-secondary" data-design-text-token="headline-lg">Cómo funciona FindIt</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+                <i data-lucide="camera" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <h3 class="font-headline text-headline-md text-light-secondary" data-design-text-token="headline-md">Publica tu reporte</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Indica si perdiste o encontraste un objeto, describe su color, ubicación en el campus y adjunta una fotografía.
+              </p>
+            </article>
+
+            <article class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="w-10 h-10 rounded bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center">
+                <i data-lucide="git-compare" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <h3 class="font-headline text-headline-md text-light-secondary" data-design-text-token="headline-md">Coincidencias automáticas</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Nuestro motor SQL cruza categoría, color, fecha y palabras clave para sugerir reportes compatibles al instante.
+              </p>
+            </article>
+
+            <article class="rounded-md bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <h3 class="font-headline text-headline-md text-light-secondary" data-design-text-token="headline-md">Recuperación verificada</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Envía tu solicitud de recuperación con evidencia privada y coordina la entrega segura con el campus.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer moderno -->
+    <footer class="bg-light-secondary text-light-inverse-on-surface">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-title-md" data-design-text-token="title-md">FindIt<span class="text-emerald-brand">.</span></span>
+          <span class="font-body text-body-md text-light-surface-dim" data-design-text-token="body-md">Lo que buscas, más cerca de ti.</span>
+        </div>
+        <p class="font-mono text-mono-sm text-light-surface-dim" data-design-text-token="mono-sm">
+          Plataforma universitaria · Contratos REST v1.0.0
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="4179b05a459bf9d8===../../images/item_mochila_negra.jpg|||4781044723bb76b8===../../images/item_audifonos.jpg|||59c1f8597ea3c1e7===../../images/item_billetera.jpg|||75fe27a9934811f5===../../images/item_iphone_negro.jpg|||38edb4a05d866b1d===../../images/item_llaves_verdes.jpg|||aab01b86dd619b6e===../../images/hero_student_gear.jpg|||4179b05a459bf9d8===../../images/item_mochila_negra.jpg">
+    (function () {
+      const API_ORIGIN = window.FINDIT_API_BASE || (window.location.protocol === 'file:' ? 'http://localhost:8787' : '');
+
+      // Datos de prototipo claramente identificados para demostración visual sin backend activo
+      const PROTOTYPE_ITEMS = [
+        { id: 1, tipo: 'PERDIDO', estado: 'ACTIVO', titulo: 'Mochila negra', lugar: 'Biblioteca central', fecha_objeto: '2026-12-07', categoria_id: 3, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDA7cP1tc7uDLPwzQUglDfa7f8lFKpcdRafBkgPkoNmqCXPGa9xuAS8kmy5iaR1fJXwqrBH8isVKxNdY_7ECRqIMBLydgt7l-cuS-ET6fadH8PjwunFGBKU9muWezpNwpfyCaVMsjMlVmArrqr6qEy5zWz3Uj7Lx6ULUh5uRNSdGIPXNZZ6DGIVYKba0OXGrpMlQJ2dWXGPJ3c9nIo2OSW0uLBYy84krLgEwHCaA3yDQlbWa9RVa1AnHpxX0Q' },
+        { id: 2, tipo: 'ENCONTRADO', estado: 'ACTIVO', titulo: 'Audífonos inalámbricos', lugar: 'Aula 204', fecha_objeto: '2026-12-07', categoria_id: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBOjQIUN4kVe7o8jn1LqSvIcc-I2TUa_TPKyfl6lgfXss6qachbWq9yQARpG1eOlRyDXT-Ft1XBGsHQy7dexXoXLarXN4FCiS348TTa_RmJdCFlruDWquwiTunSusIYe4p3ddvEv86uULkB-1V5H6Qq8mSa4xrtziZGeAvSsVXJEdhLxzC6mUhrSR6IiPtuBhQJqLoSSQtTdU6v1lCxtlzVuqyisAFr6OMcYQUrMzf18Jw4joSuTEvr' },
+        { id: 3, tipo: 'PERDIDO', estado: 'ACTIVO', titulo: 'Billetera de cuero', lugar: 'Patio central', fecha_objeto: '2026-12-06', categoria_id: 5, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBBnsczbJZpxqcaZm-Y88lma0CaB4532uWZS_OkJJx-zoyR5dueK8eF6roYfNSy6nX0idbv2DvcRq9jCD0UPnJbHDJ7-n9lyzQBhvRVkfYp_QlhG2oicVEmWLh1yd_-m9_Fkcr3i7QrlG8T2uWee-OI0kZPCC3NlZlGqDxJfL5Y7PkzTKQWnbkPGdwFGxcz4gI9mVDoEhtOw9IE_gcyI-w1uzue1y3sMfQgmnMz-4aFs_yeB0aunj8x' },
+        { id: 4, tipo: 'PERDIDO', estado: 'ACTIVO', titulo: 'iPhone 14 negro', lugar: 'Biblioteca Central, piso 2', fecha_objeto: '2026-12-07', categoria_id: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDzW74eO6E-UPvCoJrrfnhailN5FYYX0WXq0eeuU3a7CvmxWugeayxyIROfMvEgDoP7bYLdbUC3HbQWm0lWW1V0UxI772nXDzbr4JAa2ytALUXXHrjpk3QAufrdxdKnrzsB-NIw4QeJ9cVPiP5Cs3yJV7LTGm31CNPcvjGX3CiM9WSzSCGTclegE91HfdmD6hFDY09Qi77T1mC5m3Rv6Hj2GWLNng2gWXdcxAYO9ZBjzEbBosBIOt2WZH1j' },
+        { id: 5, tipo: 'ENCONTRADO', estado: 'ACTIVO', titulo: 'Llaves con cordón verde', lugar: 'Edificio de Ingeniería', fecha_objeto: '2026-12-06', categoria_id: 4, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB9JZ3suuIJ-NpW_-gjHQ6rVHDAh5TEiJj8wyIwGXyPpm9TPU8-Dqs6H9GUgt_NnDxkEQs6ZVAXRGqp6oEw6QWpbsm_skpMFMZYapGh81Lul3G4vXMJnXEFNRyy6yypXQqxxhPzJC7doc4TTn6YtFUuZZDqHi_swFWWxRNVAaAfb1zDVwFHDRpbSp65m5imEMa0vusnKIA-hyxBHG9xOd6ocB4-zer9Xc9AeQOyk-EbahK2DBOSQQppAc8Pjw' },
+        { id: 6, tipo: 'ENCONTRADO', estado: 'RESUELTO', titulo: 'Mochila universitaria', lugar: 'Cafetería Norte', fecha_objeto: '2026-12-05', categoria_id: 3, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDXb8wrFv_RmPqFlCvHrWyGWAMPKn1_oy9leni-LO3CcUWOadQAlmx6U5g0MnbWw8C94fOpJSew7-YTUMStq7GwsenAm8PKmCRktE-c5h3A2pQ4YRjcpt2MpS0vVMwdsKcRrLeqKp8PrfKMysj4NIbDbErbM54xfA3dit5_v0dSpTMTe2Fy3y19PQZcjq9C-YkeLwJ0vao4W17FMrp_5OfBKWbETugvPK12h9vNk1DhAYbG9lacTSOjat3e' }
+      ];
+
+      const state = { search: '', tipo: '', categoria_id: '', estado: '', fecha: '' };
+
+      const elGrid = document.getElementById('catalog-grid');
+      const elLoading = document.getElementById('state-loading');
+      const elEmpty = document.getElementById('state-empty');
+      const elError = document.getElementById('state-error');
+      const elBadge = document.getElementById('data-source-badge');
+
+      function setView(view) {
+        elGrid.classList.toggle('hidden', view !== 'grid');
+        elLoading.classList.toggle('hidden', view !== 'loading');
+        elEmpty.classList.toggle('hidden', view !== 'empty');
+        elError.classList.toggle('hidden', view !== 'error');
+      }
+
+      function renderCards(items) {
+        elGrid.replaceChildren();
+        if (!items.length) {
+          setView('empty');
+          return;
+        }
+        items.forEach(function (item) {
+          const card = document.createElement('a');
+          card.href = '../detalle-objeto/DetalleObjeto.html?id=' + encodeURIComponent(String(item.id || 1));
+          card.className = 'group rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col h-full';
+
+          const imgWrap = document.createElement('div');
+          imgWrap.className = 'w-full h-56 bg-light-surface-container-low overflow-hidden';
+          const img = document.createElement('img');
+          img.src = item.img || 'https://lh3.googleusercontent.com/aida/ALJJyrDA7cP1tc7uDLPwzQUglDfa7f8lFKpcdRafBkgPkoNmqCXPGa9xuAS8kmy5iaR1fJXwqrBH8isVKxNdY_7ECRqIMBLydgt7l-cuS-ET6fadH8PjwunFGBKU9muWezpNwpfyCaVMsjMlVmArrqr6qEy5zWz3Uj7Lx6ULUh5uRNSdGIPXNZZ6DGIVYKba0OXGrpMlQJ2dWXGPJ3c9nIo2OSW0uLBYy84krLgEwHCaA3yDQlbWa9RVa1AnHpxX0Q';
+          img.alt = String(item.titulo || 'Objeto reportado');
+          img.className = 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter';
+          imgWrap.appendChild(img);
+          card.appendChild(imgWrap);
+
+          const content = document.createElement('div');
+          content.className = 'p-gutter-md flex flex-col gap-gutter-xs flex-1';
+
+          const statusPill = document.createElement('span');
+          const isResuelto = String(item.estado || '').toUpperCase() === 'RESUELTO';
+          const isEncontrado = String(item.tipo || '').toUpperCase() === 'ENCONTRADO';
+
+          if (isResuelto) {
+            statusPill.className = 'inline-flex items-center gap-1.5 self-start font-label text-label-sm text-recovered-blue';
+            statusPill.textContent = '• Recuperado';
+          } else if (isEncontrado) {
+            statusPill.className = 'inline-flex items-center gap-1.5 self-start font-label text-label-sm text-light-primary';
+            statusPill.textContent = '• Encontrado';
+          } else {
+            statusPill.className = 'inline-flex items-center gap-1.5 self-start font-label text-label-sm text-light-tertiary';
+            statusPill.textContent = '• Perdido';
+          }
+
+          const title = document.createElement('h3');
+          title.className = 'font-headline text-title-md text-light-secondary';
+          title.textContent = item.titulo || 'Objeto sin título';
+
+          const meta = document.createElement('p');
+          meta.className = 'font-body text-body-md text-light-on-surface-variant mt-auto pt-gutter-xs';
+          meta.textContent = (item.lugar || 'Campus') + ' · ' + (item.fecha_objeto || '');
+
+          content.appendChild(statusPill);
+          content.appendChild(title);
+          content.appendChild(meta);
+          card.appendChild(content);
+          elGrid.appendChild(card);
+        });
+        setView('grid');
+      }
+
+      function filterPrototype() {
+        const filtered = PROTOTYPE_ITEMS.filter(function (it) {
+          if (state.tipo && it.tipo !== state.tipo) return false;
+          if (state.categoria_id && String(it.categoria_id) !== String(state.categoria_id)) return false;
+          if (state.estado && it.estado !== state.estado) return false;
+          if (state.fecha && it.fecha_objeto < state.fecha) return false;
+          if (state.search) {
+            const q = state.search.toLowerCase();
+            if (!it.titulo.toLowerCase().includes(q) && !it.lugar.toLowerCase().includes(q)) return false;
+          }
+          return true;
+        });
+        renderCards(filtered);
+      }
+
+      async function fetchCatalogo() {
+        const params = new URLSearchParams();
+        if (state.search) params.set('search', state.search);
+        if (state.tipo) params.set('tipo', state.tipo);
+        if (state.categoria_id) params.set('categoria_id', state.categoria_id);
+        if (state.estado) params.set('estado', state.estado);
+        if (state.fecha) params.set('fecha_desde', state.fecha);
+
+        try {
+          const res = await fetch(API_ORIGIN + '/api/reports?' + params.toString(), { headers: { 'Accept': 'application/json' } });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const payload = await res.json();
+          const items = (payload.data && Array.isArray(payload.data.items)) ? payload.data.items : [];
+          elBadge.textContent = 'Conectado en vivo a GET /api/reports';
+          renderCards(items);
+        } catch (err) {
+          elBadge.textContent = 'Mostrando datos de prototipo · Se sincroniza automáticamente con GET /api/reports';
+          filterPrototype();
+        }
+      }
+
+      async function fetchStats() {
+        try {
+          const res = await fetch(API_ORIGIN + '/api/stats', { headers: { 'Accept': 'application/json' } });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const payload = await res.json();
+          const s = payload.data || {};
+          document.getElementById('stat-total').textContent = String(s.total_reportes ?? 12);
+          document.getElementById('stat-perdidos').textContent = String(s.reportes_perdidos ?? 6);
+          document.getElementById('stat-encontrados').textContent = String(s.reportes_encontrados ?? 6);
+        } catch (err) {}
+      }
+
+      document.getElementById('search-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.search = document.getElementById('search-input').value.trim();
+        fetchCatalogo();
+      });
+
+      document.querySelectorAll('.cat-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.categoria_id = btn.getAttribute('data-cat') || '';
+          document.querySelectorAll('.cat-pill').forEach(function (b) {
+            const active = b === btn;
+            b.className = active
+              ? 'cat-pill inline-flex flex-col items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-lowest border-2 border-light-primary text-light-primary shadow-sm transition-colors duration-state-change'
+              : 'cat-pill inline-flex flex-col items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary transition-colors duration-state-change';
+          });
+          fetchCatalogo();
+        });
+      });
+
+      document.querySelectorAll('.tipo-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.tipo = btn.getAttribute('data-tipo') || '';
+          fetchCatalogo();
+        });
+      });
+
+      document.getElementById('filter-estado').addEventListener('change', function (e) {
+        state.estado = e.target.value;
+        fetchCatalogo();
+      });
+
+      document.getElementById('filter-fecha').addEventListener('change', function (e) {
+        state.fecha = e.target.value;
+        fetchCatalogo();
+      });
+
+      document.querySelectorAll('.demo-view-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const v = btn.getAttribute('data-demo-view');
+          document.querySelectorAll('.demo-view-btn').forEach(function (b) {
+            b.className = b === btn
+              ? 'demo-view-btn px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm'
+              : 'demo-view-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container';
+          });
+          if (v === 'grid') {
+            fetchCatalogo();
+          } else {
+            setView(v);
+          }
+        });
+      });
+
+      document.getElementById('clear-filters-btn').addEventListener('click', function () {
+        state.search = ''; state.tipo = ''; state.categoria_id = ''; state.estado = ''; state.fecha = '';
+        document.getElementById('search-input').value = '';
+        document.getElementById('filter-estado').value = '';
+        document.getElementById('filter-fecha').value = '';
+        fetchCatalogo();
+      });
+
+      document.getElementById('retry-btn').addEventListener('click', fetchCatalogo);
+
+      if (window.lucide) lucide.createIcons();
+      fetchStats();
+      fetchCatalogo();
+    })();
+  </script>
+
+
+</body></html>

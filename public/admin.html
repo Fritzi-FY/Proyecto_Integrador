@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FindIt - Panel administrativo">
+    <title>Admin - FindIt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="admin-pending">
+    <aside class="admin-sidebar"><a href="/" class="sidebar-brand">⌖ FindIt<span>Administrador</span></a><nav><a href="#admin-resumen">⌂ &nbsp; Resumen</a><a href="#admin-reportes">▤ &nbsp; Reportes</a><a href="#admin-reclamos">◇ &nbsp; Reclamos</a><a href="/">↗ &nbsp; Volver a FindIt</a></nav><button id="sidebarLogout">Cerrar sesión</button></aside>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <circle cx="16" cy="16" r="5" fill="currentColor"/>
+                    <path d="M16 4V1M28 16H31M16 28V31M4 16H1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-text">FindIt</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Catálogo</a>
+                <a href="/reportar.html" class="nav-link">Reportar</a>
+                <a href="/admin.html" class="nav-link active">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Header -->
+    <section class="admin-header" id="admin-resumen">
+        <div class="container">
+            <h1 class="admin-title">Panel administrativo</h1>
+            <p class="admin-subtitle">Gestión básica de reportes y estadísticas del sistema</p>
+            <form id="adminLoginForm" hidden>
+                <label for="adminSecret">Clave de administrador</label>
+                <input id="adminSecret" type="password" autocomplete="current-password" required>
+                <button type="submit">Iniciar sesión</button>
+                <button type="button" id="adminLogout">Cerrar sesión</button>
+                <p id="adminAuthMessage" role="status"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid" id="adminStatsGrid">
+                <div class="stat-card">
+                    <div class="stat-value">-</div>
+                    <div class="stat-label">Total reportes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value stat-lost">-</div>
+                    <div class="stat-label">Perdidos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value stat-found">-</div>
+                    <div class="stat-label">Encontrados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value stat-recovered">-</div>
+                    <div class="stat-label">Resueltos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">-</div>
+                    <div class="stat-label">Activos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">-</div>
+                    <div class="stat-label">En revisión</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reports by Category -->
+    <section class="admin-section">
+        <div class="container">
+            <h2 class="section-title">Reportes por categoría</h2>
+            <div id="categoryStatsGrid" class="category-stats-grid"></div>
+        </div>
+    </section>
+
+    <!-- Recent Reports -->
+    <section class="admin-section">
+        <div class="container">
+            <h2 class="section-title">Actividad reciente</h2>
+            <div id="recentActivityGrid" class="activity-grid"></div>
+        </div>
+    </section>
+
+    <!-- All Reports Table -->
+    <section class="admin-section" id="admin-reportes">
+        <div class="container">
+            <div class="table-header">
+                <div><h2 class="section-title">Gestión de reportes</h2><p class="admin-section-subtitle">Busca, revisa y actualiza los objetos reportados.</p></div>
+                <div class="table-filters">
+                    <input id="adminSearch" class="form-input" type="search" placeholder="Buscar reportes" aria-label="Buscar reportes">
+                    <select id="adminFilterTipo" class="filter-select">
+                        <option value="">Todos los tipos</option>
+                        <option value="PERDIDO">Perdidos</option>
+                        <option value="ENCONTRADO">Encontrados</option>
+                    </select>
+                    <select id="adminFilterEstado" class="filter-select">
+                        <option value="">Todos los estados</option>
+                        <option value="ACTIVO">Activos</option>
+                        <option value="EN_REVISION">En revisión</option>
+                        <option value="RESUELTO">Resueltos</option>
+                        <option value="ARCHIVADO">Archivados</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="reportsTableLoading" class="loading-state">
+                <div class="spinner"></div>
+                <p>Cargando reportes...</p>
+            </div>
+
+            <div id="reportsTableError" class="error-state" style="display: none;">
+                <p>Error al cargar los reportes</p>
+                <button onclick="loadAllReports()" class="btn-primary">Reintentar</button>
+            </div>
+
+            <div id="reportsTableContainer" style="display: none;">
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tipo</th>
+                                <th>Título</th>
+                                <th>Categoría</th>
+                                <th>Lugar</th>
+                                <th>Usuario</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div id="tablePagination" class="pagination">
+                    <button id="tablePrevPage" class="btn-secondary">Anterior</button>
+                    <span id="tablePageInfo" class="page-info">Página 1 de 1</span>
+                    <button id="tableNextPage" class="btn-secondary">Siguiente</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-section" id="admin-reclamos"><div class="container">
+        <h2 class="section-title">Solicitudes de recuperación</h2>
+        <p id="claimsMessage">Inicia sesión para gestionar las solicitudes.</p>
+        <div id="claimsList" class="claims-list"></div>
+    </div></section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 FindIt - Lo que buscas, más cerca de ti</p>
+            <p class="footer-tech">Cloudflare Workers • D1 • TypeScript</p>
+        </div>
+    </footer>
+
+    <!-- Change Status Modal -->
+    <div id="statusModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cambiar estado del reporte</h2>
+                <button class="modal-close" onclick="closeStatusModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="statusForm" class="modal-body">
+                <div class="form-field">
+                    <label for="newEstado">Nuevo estado</label>
+                    <select id="newEstado" required class="form-select">
+                        <option value="ACTIVO">Activo</option>
+                        <option value="EN_REVISION">En revisión</option>
+                        <option value="RESUELTO">Resuelto</option>
+                        <option value="ARCHIVADO">Archivado</option>
+                    </select>
+                </div>
+
+                <div id="statusError" class="form-error" style="display: none;"></div>
+                <div id="statusSuccess" class="form-success" style="display: none;"></div>
+
+                <div class="modal-actions">
+                    <button type="button" onclick="closeStatusModal()" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Actualizar estado</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/image-fallback.js"></script>
+    <script src="/api.js"></script>
+    <script src="/notice.js"></script>
+    <script src="/admin.js"></script>
+</body>
+</html>

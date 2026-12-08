@@ -3,62 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="FindIt AI - Sistema universitario de objetos perdidos y encontrados">
-    <title>FindIt AI - Objetos Perdidos y Encontrados</title>
+    <meta name="description" content="FindIt - Lo que buscas, más cerca de ti">
+    <title>FindIt - Objetos Perdidos y Encontrados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="logo">
-                <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="25" cy="25" r="23" stroke="currentColor" stroke-width="3" fill="none"/>
-                    <circle cx="25" cy="25" r="8" fill="currentColor"/>
-                    <path d="M25 8 L25 2 M42 25 L48 25 M25 42 L25 48 M8 25 L2 25" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <circle cx="16" cy="16" r="5" fill="currentColor"/>
+                    <path d="M16 4V1M28 16H31M16 28V31M4 16H1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
+                <span class="brand-text">FindIt</span>
             </div>
-            <h1>FindIt AI</h1>
-            <p class="subtitle">Encuentra lo que perdiste con ayuda de inteligencia artificial</p>
-        </header>
+            <div class="nav-links">
+                <a href="/" class="nav-link active">Inicio</a>
+                <a href="#catalogo" class="nav-link">Explorar objetos</a>
+                <a href="/reportar.html" class="nav-link">Reportar objeto</a>
+                <a href="/login.html" class="nav-link" id="accountLink">Iniciar sesión</a>
+            </div>
+        </div>
+    </nav>
 
-        <main>
-            <section class="hero">
-                <h2>Bienvenido al sistema universitario de objetos perdidos y encontrados</h2>
-                <p>Publica reportes, adjunta fotografías y encuentra coincidencias con IA</p>
-            </section>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-copy"><p class="hero-label">Tu comunidad universitaria, conectada</p>
+            <h1 class="hero-title">Lo que buscas,<br>más cerca de ti.</h1>
+            <p class="hero-subtitle">Encuentra tus objetos perdidos y ayuda a otros estudiantes a recuperar lo que más les importa.</p>
+            <div class="hero-actions"><a href="/reportar.html" class="btn-primary btn-large">＋ Reportar un objeto</a><a href="#catalogo" class="btn-secondary btn-large">Explorar catálogo</a></div></div>
+            <div class="hero-art"><img src="/assets/images/hero.webp" alt="Objetos personales que esperan volver a sus dueños"><span class="hero-note">Cada objeto cuenta una historia</span></div>
+        </div>
+    </section>
 
-            <section class="features">
-                <div class="feature-card">
-                    <div class="feature-icon">📸</div>
-                    <h3>Reporta con Fotos</h3>
-                    <p>Adjunta imágenes de objetos perdidos o encontrados</p>
+    <section class="category-section"><div class="container"><div class="section-heading"><div><p class="section-kicker">Encuentra lo que buscas</p><h2>Explora por categoría</h2></div><a href="#catalogo">Ver catálogo →</a></div><div id="categoryLinks" class="category-links"></div></div></section>
+    <section class="how-section"><div class="container"><div class="section-heading"><div><p class="section-kicker">Una comunidad que ayuda</p><h2>Recuperar es más fácil juntos</h2></div></div><div class="how-grid"><article><span>01</span><h3>Reporta un objeto</h3><p>Cuéntanos qué perdiste o encontraste y dónde ocurrió.</p></article><article><span>02</span><h3>Encuentra coincidencias</h3><p>Explora el catálogo y descubre objetos relacionados.</p></article><article><span>03</span><h3>Recupera lo que perdiste</h3><p>Envía una solicitud para que podamos ayudarte.</p></article></div></div></section>
+    <!-- Search & Filters -->
+    <section class="search-section" id="catalogo">
+        <div class="container">
+            <div class="section-heading"><div><p class="section-kicker">Descubre los reportes</p><h2>Objetos de la comunidad</h2></div><span id="resultCount" class="result-count"></span></div>
+            <div class="search-bar">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12.5 12.5L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <input type="text" id="searchInput" placeholder="Busca por objeto, color, lugar..." class="search-input">
+            </div>
+
+            <div class="filters">
+                <select id="filterTipo" class="filter-select">
+                    <option value="">Todos los tipos</option>
+                    <option value="PERDIDO">Perdidos</option>
+                    <option value="ENCONTRADO">Encontrados</option>
+                </select>
+
+                <select id="filterCategoria" class="filter-select">
+                    <option value="">Todas las categorías</option>
+                </select>
+
+                <select id="filterEstado" class="filter-select">
+                    <option value="">Todos los estados</option>
+                    <option value="ACTIVO">Activos</option>
+                    <option value="EN_REVISION">En revisión</option>
+                    <option value="RESUELTO">Resueltos</option>
+                </select>
+
+                <button id="clearFilters" class="btn-secondary">Limpiar filtros</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-value">-</div>
+                    <div class="stat-label">Total reportes</div>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔍</div>
-                    <h3>Búsqueda Inteligente</h3>
-                    <p>Encuentra objetos mediante descripciones detalladas</p>
+                <div class="stat-card">
+                    <div class="stat-value stat-lost">-</div>
+                    <div class="stat-label">Perdidos</div>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🤖</div>
-                    <h3>IA de Coincidencias</h3>
-                    <p>Sugerencias automáticas basadas en similitud</p>
+                <div class="stat-card">
+                    <div class="stat-value stat-found">-</div>
+                    <div class="stat-label">Encontrados</div>
                 </div>
-            </section>
-
-            <section class="status">
-                <h3>Estado del Sistema</h3>
-                <div id="health-status" class="status-box">
-                    <p>Verificando conexión...</p>
+                <div class="stat-card">
+                    <div class="stat-value stat-recovered">-</div>
+                    <div class="stat-label">Recuperados</div>
                 </div>
-            </section>
-        </main>
+            </div>
+        </div>
+    </section>
 
-        <footer>
-            <p>&copy; 2026 FindIt AI - Proyecto Integrador Universitario</p>
-            <p>Desarrollado con Cloudflare Workers + D1 + TypeScript</p>
-        </footer>
-    </div>
+    <!-- Items Grid -->
+    <section class="items-section">
+        <div class="container">
+            <div id="loadingState" class="loading-state">
+                <p>Cargando objetos...</p><div class="skeleton-grid" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+            </div>
 
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                    <path d="M32 16V32L40 40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <h3>No se encontraron objetos</h3>
+                <p>Intenta ajustar los filtros o busca con otros términos</p>
+            </div>
+
+            <div id="errorState" class="error-state" style="display: none;">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2"/>
+                    <path d="M32 20V36M32 44V48" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <h3>Error al cargar los objetos</h3>
+                <p id="errorMessage">Por favor, intenta de nuevo más tarde</p>
+                <button onclick="loadItems()" class="btn-primary">Reintentar</button>
+            </div>
+
+            <div id="itemsGrid" class="items-grid"></div>
+
+            <!-- Pagination -->
+            <div id="paginationContainer" class="pagination" style="display: none;">
+                <button id="prevPage" class="btn-secondary">Anterior</button>
+                <span id="pageInfo" class="page-info">Página 1 de 1</span>
+                <button id="nextPage" class="btn-secondary">Siguiente</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p><strong>FindIt.</strong> &nbsp; Lo que buscas, más cerca de ti.</p>
+            <p>Proyecto integrador universitario · Los datos privados de recuperación solo son visibles para el equipo administrador.</p>
+            <p><a href="/">Inicio</a> · <a href="#catalogo">Explorar objetos</a> · <a href="/reportar.html">Reportar objeto</a></p>
+        </div>
+    </footer>
+
+    <script src="/image-fallback.js"></script>
+    <script src="/api.js"></script>
     <script src="/app.js"></script>
 </body>
 </html>

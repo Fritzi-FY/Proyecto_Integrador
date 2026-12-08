@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindIt. — Panel administrativo SaaS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-brand': '#059669',
+        'deep-green': '#064E3B',
+        'navy-night': '#0F172A',
+        'lost-amber': '#F59E0B',
+        'found-emerald': '#10B981',
+        'recovered-blue': '#2563EB',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFDF5',
+        'light-on-primary-container': '#064E3B',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E40AF',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#92400E',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#D1FAE5',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#34D399',
+        'dark-primary': '#34D399',
+        'dark-on-primary': '#064E3B',
+        'dark-primary-container': '#059669',
+        'dark-on-primary-container': '#1B1C1C',
+        'dark-secondary': '#CBD5E1',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#78350F',
+        'dark-on-tertiary-container': '#FEF3C7',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-surface-container-highest': '#64748B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#064E3B',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#059669',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html, body { font-family: 'Inter', sans-serif; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar SaaS estilo Linear / Vercel -->
+    <aside class="lg:w-64 shrink-0 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-md flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <a href="../catalogo-principal/CatalogoPrincipal.html" class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary shadow-sm">
+            <i data-lucide="search-check" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span class="font-headline text-headline-md text-light-secondary tracking-tight" data-design-text-token="headline-md">
+            FindIt<span class="text-emerald-brand">.</span>
+          </span>
+        </a>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm">Admin</span>
+      </div>
+
+      <nav aria-label="Navegación administrativa" class="flex flex-col gap-gutter-xs">
+        <button type="button" data-tab="dashboard" class="side-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg text-left">
+          <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" data-tab="reportes" class="side-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg text-left">
+          <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Reportes</span>
+        </button>
+        <button type="button" data-tab="perdidos" class="side-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg text-left">
+          <i data-lucide="alert-circle" class="w-4 h-4 text-lost-amber" aria-hidden="true"></i>
+          <span>Objetos perdidos</span>
+        </button>
+        <button type="button" data-tab="encontrados" class="side-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg text-left">
+          <i data-lucide="package-check" class="w-4 h-4 text-found-emerald" aria-hidden="true"></i>
+          <span>Objetos encontrados</span>
+        </button>
+        <button type="button" data-tab="recuperados" class="side-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg text-left">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-recovered-blue" aria-hidden="true"></i>
+          <span>Objetos recuperados</span>
+        </button>
+        <button type="button" data-tab="reclamos" class="side-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg text-left">
+          <i data-lucide="shield" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Reclamos</span>
+        </button>
+      </nav>
+
+      <div class="mt-auto pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+        <a href="../catalogo-principal/CatalogoPrincipal.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm">
+          <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Ir al catálogo público</span>
+        </a>
+        <a href="../login-admin/LoginAdmin.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm">
+          <i data-lucide="key-round" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Cambiar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Área principal SaaS -->
+    <main class="flex-1 p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-lg max-w-6xl">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="view-title" class="font-headline text-headline-lg text-light-secondary" data-design-text-token="headline-lg">Dashboard general</h1>
+          <p id="adm-source-badge" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+            Datos de prototipo · Sincronizado con GET /api/stats y GET /api/reports
+          </p>
+        </div>
+        <a href="../registro-objeto/RegistroObjeto.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-deep-green">
+          <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Nuevo reporte</span>
+        </a>
+      </header>
+
+      <!-- Tarjetas de indicadores -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total de reportes</span>
+          <p id="kpi-total" class="font-headline text-headline-lg text-light-secondary tabular-nums" data-design-text-token="headline-lg">12</p>
+        </article>
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Perdidos</span>
+          <p id="kpi-perdidos" class="font-headline text-headline-lg text-light-tertiary tabular-nums" data-design-text-token="headline-lg">6</p>
+        </article>
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Encontrados</span>
+          <p id="kpi-encontrados" class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">6</p>
+        </article>
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Recuperados</span>
+          <p id="kpi-resueltos" class="font-headline text-headline-lg text-recovered-blue tabular-nums" data-design-text-token="headline-lg">2</p>
+        </article>
+      </section>
+
+      <!-- Distribución por categoría (solo visible cuando existen datos) -->
+      <section id="category-chart-section" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-secondary" data-design-text-token="headline-md">Reportes por categoría</h2>
+        <div id="category-bars" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md"></div>
+      </section>
+
+      <!-- Aviso explícito para sección Reclamos -->
+      <section id="claims-pending-notice" class="hidden rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex items-start gap-gutter-sm">
+        <i data-lucide="info" class="w-5 h-5 text-light-secondary shrink-0 mt-0.5" aria-hidden="true"></i>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-title-md text-light-secondary" data-design-text-token="title-md">Reclamos pendientes de endpoint</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            El backend actual documentado en <span class="font-mono text-mono-sm">api.md</span> expone <span class="font-mono text-mono-sm">POST /api/claims</span>, pero aún no incluye <span class="font-mono text-mono-sm">GET /api/claims</span> para listar reclamos en el panel.
+          </p>
+        </div>
+      </section>
+
+      <!-- Tabla moderna de reportes -->
+      <section id="reports-table-section" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col">
+        <div class="p-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-secondary" data-design-text-token="headline-md">Listado de reportes</h2>
+          <input id="adm-search" type="search" placeholder="Filtrar por título o lugar..." class="rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs font-body text-body-md">
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Objeto</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Tipo</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Ubicación</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Estado</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="adm-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const API_ORIGIN = window.FINDIT_API_BASE || (window.location.protocol === 'file:' ? 'http://localhost:8787' : '');
+
+      const PROTOTYPE_REPORTS = [
+        { id: 1, titulo: 'iPhone 14 negro', tipo: 'PERDIDO', lugar: 'Biblioteca Central, piso 2', estado: 'ACTIVO' },
+        { id: 2, titulo: 'Audífonos inalámbricos', tipo: 'ENCONTRADO', lugar: 'Aula 204', estado: 'ACTIVO' },
+        { id: 3, titulo: 'Billetera de cuero', tipo: 'PERDIDO', lugar: 'Patio central', estado: 'EN_REVISION' },
+        { id: 5, titulo: 'Llaves con cordón verde', tipo: 'ENCONTRADO', lugar: 'Edificio de Ingeniería', estado: 'RESUELTO' }
+      ];
+
+      const PROTOTYPE_CATS = [
+        { categoria_nombre: 'Electrónica', total: 4 },
+        { categoria_nombre: 'Mochilas', total: 5 },
+        { categoria_nombre: 'Llaves y accesorios', total: 3 }
+      ];
+
+      let currentTab = 'dashboard';
+      let allItems = PROTOTYPE_REPORTS.slice();
+
+      function renderCategoryChart(cats) {
+        const wrap = document.getElementById('category-bars');
+        const section = document.getElementById('category-chart-section');
+        if (!cats || !cats.length) {
+          section.classList.add('hidden');
+          return;
+        }
+        section.classList.remove('hidden');
+        wrap.replaceChildren();
+        const max = Math.max.apply(null, cats.map(function (c) { return c.total || 1; }));
+        cats.forEach(function (c) {
+          const box = document.createElement('div');
+          box.className = 'rounded border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col gap-gutter-xs';
+          const top = document.createElement('div');
+          top.className = 'flex items-center justify-between font-label text-label-sm';
+          const name = document.createElement('span');
+          name.textContent = c.categoria_nombre;
+          const val = document.createElement('span');
+          val.className = 'font-mono text-mono-sm text-light-primary tabular-nums';
+          val.textContent = String(c.total);
+          top.appendChild(name);
+          top.appendChild(val);
+
+          const track = document.createElement('div');
+          track.className = 'w-full h-2 rounded-full bg-light-surface-container';
+          const fill = document.createElement('div');
+          fill.className = 'h-2 rounded-full bg-light-primary';
+          fill.style.width = Math.round(((c.total || 0) / max) * 100) + '%';
+          track.appendChild(fill);
+
+          box.appendChild(top);
+          box.appendChild(track);
+          wrap.appendChild(box);
+        });
+      }
+
+      function renderTable() {
+        const q = document.getElementById('adm-search').value.trim().toLowerCase();
+        const tbody = document.getElementById('adm-tbody');
+        tbody.replaceChildren();
+
+        const filtered = allItems.filter(function (it) {
+          if (currentTab === 'perdidos' && it.tipo !== 'PERDIDO') return false;
+          if (currentTab === 'encontrados' && it.tipo !== 'ENCONTRADO') return false;
+          if (currentTab === 'recuperados' && it.estado !== 'RESUELTO') return false;
+          if (q && !it.titulo.toLowerCase().includes(q) && !it.lugar.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        filtered.forEach(function (item) {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-light-surface-container-low';
+
+          const tdObj = document.createElement('td');
+          tdObj.className = 'px-gutter-md py-gutter-sm font-label text-label-lg text-light-secondary';
+          tdObj.textContent = item.titulo;
+
+          const tdTipo = document.createElement('td');
+          tdTipo.className = 'px-gutter-md py-gutter-sm';
+          const pill = document.createElement('span');
+          pill.className = item.tipo === 'ENCONTRADO'
+            ? 'px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm'
+            : 'px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm';
+          pill.textContent = item.tipo === 'ENCONTRADO' ? '• Encontrado' : '• Perdido';
+          tdTipo.appendChild(pill);
+
+          const tdLugar = document.createElement('td');
+          tdLugar.className = 'px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant';
+          tdLugar.textContent = item.lugar;
+
+          const tdEstado = document.createElement('td');
+          tdEstado.className = 'px-gutter-md py-gutter-sm';
+          const sel = document.createElement('select');
+          sel.className = 'rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-label text-label-sm';
+          ['ACTIVO', 'EN_REVISION', 'RESUELTO', 'ARCHIVADO'].forEach(function (st) {
+            const opt = document.createElement('option');
+            opt.value = st;
+            opt.textContent = st;
+            if (item.estado === st) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          sel.addEventListener('change', function () {
+            item.estado = sel.value;
+          });
+          tdEstado.appendChild(sel);
+
+          const tdAct = document.createElement('td');
+          tdAct.className = 'px-gutter-md py-gutter-sm';
+          const link = document.createElement('a');
+          link.href = '../detalle-objeto/DetalleObjeto.html?id=' + encodeURIComponent(String(item.id));
+          link.className = 'font-label text-label-sm text-light-primary hover:underline';
+          link.textContent = 'Ver ficha';
+          tdAct.appendChild(link);
+
+          tr.appendChild(tdObj);
+          tr.appendChild(tdTipo);
+          tr.appendChild(tdLugar);
+          tr.appendChild(tdEstado);
+          tr.appendChild(tdAct);
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.querySelectorAll('.side-nav-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentTab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.side-nav-btn').forEach(function (b) {
+            b.className = b === btn
+              ? 'side-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg text-left'
+              : 'side-nav-btn flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg text-left';
+          });
+          const isClaims = currentTab === 'reclamos';
+          document.getElementById('claims-pending-notice').classList.toggle('hidden', !isClaims);
+          document.getElementById('reports-table-section').classList.toggle('hidden', isClaims);
+          if (!isClaims) renderTable();
+        });
+      });
+
+      document.getElementById('adm-search').addEventListener('input', renderTable);
+
+      async function loadLive() {
+        try {
+          const [sRes, rRes] = await Promise.all([
+            fetch(API_ORIGIN + '/api/stats', { headers: { 'Accept': 'application/json' } }),
+            fetch(API_ORIGIN + '/api/reports?limit=50', { headers: { 'Accept': 'application/json' } })
+          ]);
+          if (sRes.ok) {
+            const sp = await sRes.json();
+            const s = sp.data || {};
+            document.getElementById('kpi-total').textContent = String(s.total_reportes ?? 0);
+            document.getElementById('kpi-perdidos').textContent = String(s.reportes_perdidos ?? 0);
+            document.getElementById('kpi-encontrados').textContent = String(s.reportes_encontrados ?? 0);
+            document.getElementById('kpi-resueltos').textContent = String(s.reportes_resueltos ?? 0);
+            if (Array.isArray(s.reportes_por_categoria) && s.reportes_por_categoria.length) {
+              renderCategoryChart(s.reportes_por_categoria);
+            }
+          }
+          if (rRes.ok) {
+            const rp = await rRes.json();
+            if (rp.data && Array.isArray(rp.data.items)) {
+              allItems = rp.data.items;
+              document.getElementById('adm-source-badge').textContent = 'Conectado en vivo a localhost:8787';
+              renderTable();
+            }
+          }
+        } catch (err) {
+          renderCategoryChart(PROTOTYPE_CATS);
+          renderTable();
+        }
+      }
+
+      if (window.lucide) lucide.createIcons();
+      renderCategoryChart(PROTOTYPE_CATS);
+      renderTable();
+      loadLive();
+    })();
+  </script>
+
+
+</body></html>

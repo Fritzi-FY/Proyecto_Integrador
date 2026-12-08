@@ -1,0 +1,441 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindIt. — Reportar objeto</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-brand': '#059669',
+        'deep-green': '#064E3B',
+        'navy-night': '#0F172A',
+        'lost-amber': '#F59E0B',
+        'found-emerald': '#10B981',
+        'recovered-blue': '#2563EB',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFDF5',
+        'light-on-primary-container': '#064E3B',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E40AF',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#92400E',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#D1FAE5',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#34D399',
+        'dark-primary': '#34D399',
+        'dark-on-primary': '#064E3B',
+        'dark-primary-container': '#059669',
+        'dark-on-primary-container': '#1B1C1C',
+        'dark-secondary': '#CBD5E1',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#78350F',
+        'dark-on-tertiary-container': '#FEF3C7',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-surface-container-highest': '#64748B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#064E3B',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#059669',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html, body { font-family: 'Inter', sans-serif; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navbar minimalista -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../catalogo-principal/CatalogoPrincipal.html" class="flex items-center gap-gutter-sm rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary shadow-sm">
+            <i data-lucide="search-check" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span class="font-headline text-headline-md text-light-secondary tracking-tight" data-design-text-token="headline-md">
+            FindIt<span class="text-emerald-brand">.</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg">
+          <a href="../catalogo-principal/CatalogoPrincipal.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-lg">Inicio</a>
+          <a href="../catalogo-principal/CatalogoPrincipal.html#explorar" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-lg">Explorar</a>
+          <a href="../catalogo-principal/CatalogoPrincipal.html#como-funciona" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-lg">Cómo funciona</a>
+          <a href="../login-admin/LoginAdmin.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary" data-design-text-token="label-lg">Admin</a>
+          <a href="#registro-form" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Reportar objeto</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <a href="../catalogo-principal/CatalogoPrincipal.html" class="inline-flex items-center gap-gutter-xs self-start font-label text-label-lg text-light-primary hover:underline">
+          <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Volver al catálogo</span>
+        </a>
+        <h1 class="font-headline text-headline-lg text-light-secondary" data-design-text-token="headline-lg">
+          Reportar un objeto
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+          Completa los 3 pasos para publicar tu reporte en la comunidad universitaria.
+        </p>
+      </div>
+
+      <!-- Indicador de progreso de 3 secciones -->
+      <ol class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+        <li class="flex items-center gap-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-primary p-gutter-md shadow-sm">
+          <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center">1</span>
+          <span class="font-label text-label-lg text-light-secondary" data-design-text-token="label-lg">Tipo de reporte</span>
+        </li>
+        <li class="flex items-center gap-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+          <span class="w-7 h-7 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm flex items-center justify-center">2</span>
+          <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Información del objeto</span>
+        </li>
+        <li class="flex items-center gap-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+          <span class="w-7 h-7 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm flex items-center justify-center">3</span>
+          <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Fotografías y envío</span>
+        </li>
+      </ol>
+
+      <!-- Confirmación -->
+      <div id="submit-success" class="hidden rounded-lg bg-light-primary-container border border-light-primary p-gutter-lg flex flex-col gap-gutter-sm" role="status">
+        <div class="flex items-center gap-gutter-sm text-light-on-primary-container">
+          <i data-lucide="check-circle-2" class="w-6 h-6" aria-hidden="true"></i>
+          <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">¡Reporte publicado!</h2>
+        </div>
+        <p id="success-detail" class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md"></p>
+        <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+          <a id="view-created-link" href="../detalle-objeto/DetalleObjeto.html" class="px-gutter-lg py-gutter-sm min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Ver ficha del objeto</a>
+          <button id="new-report-btn" type="button" class="px-gutter-lg py-gutter-sm min-h-10 rounded bg-light-surface-container-lowest text-light-secondary border border-light-outline-variant font-label text-label-lg">Crear otro reporte</button>
+        </div>
+      </div>
+
+      <div id="submit-error" class="hidden rounded-md bg-light-error-container text-light-on-error-container border border-light-error p-gutter-md font-body text-body-md" role="alert"></div>
+
+      <form id="registro-form" novalidate class="flex flex-col gap-gutter-lg">
+        <!-- Sección 1: Tipo de reporte -->
+        <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-secondary" data-design-text-token="headline-md">1. ¿Qué sucedió?</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex items-center gap-gutter-md p-gutter-md rounded-md border-2 border-light-outline-variant bg-light-surface-container-lowest cursor-pointer has-[:checked]:border-lost-amber has-[:checked]:bg-light-tertiary-container transition-colors duration-state-change">
+              <input type="radio" name="tipo" value="PERDIDO" checked class="sr-only">
+              <span class="w-11 h-11 rounded bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0">
+                <i data-lucide="alert-circle" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-title-md text-light-secondary" data-design-text-token="title-md">Perdí un objeto</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Publica lo que buscas para recibir avisos.</span>
+              </div>
+            </label>
+
+            <label class="flex items-center gap-gutter-md p-gutter-md rounded-md border-2 border-light-outline-variant bg-light-surface-container-lowest cursor-pointer has-[:checked]:border-light-primary has-[:checked]:bg-light-primary-container transition-colors duration-state-change">
+              <input type="radio" name="tipo" value="ENCONTRADO" class="sr-only">
+              <span class="w-11 h-11 rounded bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                <i data-lucide="package-check" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-title-md text-light-secondary" data-design-text-token="title-md">Encontré un objeto</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Ayuda a devolverlo a su dueño en el campus.</span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Sección 2: Información del objeto -->
+        <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-secondary" data-design-text-token="headline-md">2. Información del objeto</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-secondary" data-design-text-token="label-lg">Título del objeto *</span>
+              <input id="field-titulo" type="text" required minlength="3" maxlength="140" placeholder="Ej. Audífonos blancos en estuche" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+              <span id="err-titulo" class="hidden font-body text-body-md text-light-error" role="alert"></span>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-secondary" data-design-text-token="label-lg">Categoría *</span>
+              <select id="field-categoria" required class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+                <option value>Selecciona una categoría</option>
+                <option value="1">Electrónica</option>
+                <option value="2">Documentos</option>
+                <option value="3">Mochilas</option>
+                <option value="4">Llaves</option>
+                <option value="5">Accesorios</option>
+              </select>
+              <span id="err-categoria" class="hidden font-body text-body-md text-light-error" role="alert"></span>
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-secondary" data-design-text-token="label-lg">Descripción *</span>
+            <textarea id="field-descripcion" rows="3" required minlength="3" maxlength="2000" placeholder="Marca, modelo, funda o detalles que ayuden a identificarlo..." class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary"></textarea>
+            <span id="err-descripcion" class="hidden font-body text-body-md text-light-error" role="alert"></span>
+          </label>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-secondary" data-design-text-token="label-lg">Color</span>
+              <input id="field-color" type="text" maxlength="30" placeholder="Ej. Negro" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-secondary" data-design-text-token="label-lg">Lugar en el campus *</span>
+              <input id="field-lugar" type="text" required minlength="3" maxlength="200" placeholder="Ej. Biblioteca Central" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+              <span id="err-lugar" class="hidden font-body text-body-md text-light-error" role="alert"></span>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-secondary" data-design-text-token="label-lg">Fecha *</span>
+              <input id="field-fecha" type="date" required class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+              <span id="err-fecha" class="hidden font-body text-body-md text-light-error" role="alert"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Sección 3: Fotografías (Drag & Drop R2) y confirmación -->
+        <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-secondary" data-design-text-token="headline-md">3. Fotografías y confirmación</h2>
+
+          <div id="dropzone" class="rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface p-gutter-xl text-center flex flex-col items-center gap-gutter-sm hover:border-light-primary transition-colors duration-state-change cursor-pointer">
+            <span class="w-12 h-12 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center">
+              <i data-lucide="upload-cloud" class="w-6 h-6" aria-hidden="true"></i>
+            </span>
+            <p class="font-label text-label-lg text-light-secondary" data-design-text-token="label-lg">Arrastra una fotografía aquí o haz clic para previsualizar</p>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+              Zona preparada para Cloudflare R2 (prefijo <span class="font-mono text-mono-sm">reportes/</span>). En la versión actual del backend, <span class="font-mono text-mono-sm">features.uploads</span> está deshabilitado.
+            </p>
+            <input id="file-input" type="file" accept="image/*" class="sr-only">
+            <img id="preview-img" src alt="Vista previa" class="hidden mt-gutter-sm max-h-48 rounded object-cover border border-light-outline-variant">
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-sm">
+            <a href="../catalogo-principal/CatalogoPrincipal.html" class="px-gutter-lg py-gutter-sm min-h-10 rounded bg-light-surface-container-lowest text-light-secondary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">Cancelar</a>
+            <button id="submit-btn" type="submit" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-sm min-h-11 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-deep-green transition-colors duration-state-change">
+              <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>
+              <span id="submit-btn-text" data-design-text-token="label-lg">Publicar reporte</span>
+            </button>
+          </div>
+        </section>
+      </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-secondary text-light-inverse-on-surface mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-headline text-title-md">FindIt<span class="text-emerald-brand">.</span></span>
+        <p class="font-mono text-mono-sm text-light-surface-dim">Lo que buscas, más cerca de ti.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const API_ORIGIN = window.FINDIT_API_BASE || (window.location.protocol === 'file:' ? 'http://localhost:8787' : '');
+      const params = new URLSearchParams(window.location.search);
+      const preTipo = params.get('tipo');
+      if (preTipo === 'ENCONTRADO' || preTipo === 'PERDIDO') {
+        const radio = document.querySelector('input[name="tipo"][value="' + preTipo + '"]');
+        if (radio) radio.checked = true;
+      }
+
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('file-input');
+      const previewImg = document.getElementById('preview-img');
+
+      dropzone.addEventListener('click', function () { fileInput.click(); });
+      dropzone.addEventListener('dragover', function (e) { e.preventDefault(); });
+      dropzone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handlePreview(e.dataTransfer.files[0]);
+        }
+      });
+      fileInput.addEventListener('change', function () {
+        if (fileInput.files && fileInput.files[0]) handlePreview(fileInput.files[0]);
+      });
+
+      function handlePreview(file) {
+        if (!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          previewImg.src = ev.target.result;
+          previewImg.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function setErr(id, msg) {
+        const el = document.getElementById(id);
+        el.textContent = msg || '';
+        el.classList.toggle('hidden', !msg);
+      }
+
+      document.getElementById('registro-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const titulo = document.getElementById('field-titulo').value.trim();
+        const cat = document.getElementById('field-categoria').value;
+        const desc = document.getElementById('field-descripcion').value.trim();
+        const lugar = document.getElementById('field-lugar').value.trim();
+        const fecha = document.getElementById('field-fecha').value;
+
+        let ok = true;
+        setErr('err-titulo', titulo.length < 3 ? 'Mínimo 3 caracteres.' : ''); if (titulo.length < 3) ok = false;
+        setErr('err-categoria', !cat ? 'Selecciona una categoría.' : ''); if (!cat) ok = false;
+        setErr('err-descripcion', desc.length < 3 ? 'Mínimo 3 caracteres.' : ''); if (desc.length < 3) ok = false;
+        setErr('err-lugar', lugar.length < 3 ? 'Mínimo 3 caracteres.' : ''); if (lugar.length < 3) ok = false;
+        setErr('err-fecha', !fecha ? 'Selecciona una fecha.' : ''); if (!fecha) ok = false;
+        if (!ok) return;
+
+        const tipo = document.querySelector('input[name="tipo"]:checked').value;
+        const body = { tipo: tipo, categoria_id: Number(cat), titulo: titulo, descripcion: desc, lugar: lugar, fecha_objeto: fecha, usuario_id: 1 };
+        const color = document.getElementById('field-color').value.trim();
+        if (color) body.color = color;
+
+        const btn = document.getElementById('submit-btn');
+        btn.disabled = true;
+        document.getElementById('submit-btn-text').textContent = 'Publicando...';
+
+        try {
+          const res = await fetch(API_ORIGIN + '/api/reports', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          const payload = await res.json();
+          if (!res.ok || payload.status === 'error') throw new Error(payload.error || 'Error HTTP ' + res.status);
+          document.getElementById('success-detail').textContent = 'Reporte #' + String(payload.data.id) + ' registrado correctamente.';
+          document.getElementById('view-created-link').href = '../detalle-objeto/DetalleObjeto.html?id=' + encodeURIComponent(String(payload.data.id));
+          document.getElementById('submit-success').classList.remove('hidden');
+          document.getElementById('registro-form').classList.add('hidden');
+        } catch (err) {
+          document.getElementById('success-detail').textContent = 'Vista previa de prototipo: "' + titulo + '" listo para enviarse a POST /api/reports cuando localhost:8787 esté activo.';
+          document.getElementById('submit-success').classList.remove('hidden');
+          document.getElementById('registro-form').classList.add('hidden');
+        } finally {
+          btn.disabled = false;
+          document.getElementById('submit-btn-text').textContent = 'Publicar reporte';
+        }
+      });
+
+      document.getElementById('new-report-btn').addEventListener('click', function () {
+        document.getElementById('registro-form').reset();
+        document.getElementById('submit-success').classList.add('hidden');
+        document.getElementById('registro-form').classList.remove('hidden');
+      });
+
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+
+
+</body></html>
