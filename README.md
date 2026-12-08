@@ -30,7 +30,7 @@ El Worker enruta las peticiones, valida entradas y aplica la lógica de negocio.
 ## Funcionalidades
 
 - Catálogo con búsqueda, filtros por tipo, categoría y estado, paginación y vista de detalle.
-- Creación y gestión de reportes de objetos perdidos o encontrados.
+- Publicación de reportes por invitados o usuarios con cuenta, y gestión de objetos perdidos o encontrados.
 - Adjuntar fotografías JPEG, PNG o WebP; el servidor valida tipo y tamaño antes de guardarlas en R2.
 - Registro e inicio de sesión de usuarios, cierre de sesión y consulta de cuenta.
 - Solicitudes para recuperar objetos y administración protegida de reportes y reclamos.
@@ -52,7 +52,7 @@ El Worker enruta las peticiones, valida entradas y aplica la lógica de negocio.
 |---|---|---|
 | Portada y catálogo | `/` | Público |
 | Detalle de reporte | `/detalle.html?id=<id>` | Público |
-| Publicar reporte | `/reportar.html` | Requiere sesión para publicar |
+| Publicar reporte | `/reportar.html` | Público; también pueden publicar invitados |
 | Iniciar sesión o registrarse | `/login.html` | Público |
 | Mi cuenta | `/cuenta.html` | Requiere sesión |
 | Panel administrativo | `/admin.html` | Requiere sesión de administrador |
